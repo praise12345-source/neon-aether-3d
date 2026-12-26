@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>NEON AETHER // 3D Cyber-Glider</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="game-container"></div>
+
+    <!-- In-Game HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-top">
+        <div class="hud-panel hud-left">
+          <div class="stat-group">
+            <span class="stat-label">SCORE</span>
+            <span id="hud-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-group">
+            <span class="stat-label">COMBO</span>
+            <span id="hud-combo" class="stat-value accent-cyan">x1</span>
+          </div>
+          <div class="stat-group">
+            <span class="stat-label">SECTOR</span>
+            <span id="hud-sector" class="stat-value accent-magenta">01</span>
+          </div>
+        </div>
+
+        <div class="hud-panel hud-center">
+          <div class="bar-block">
+            <div class="bar-header">
+              <span>SHIELD</span>
+              <span id="hud-shield-text">3 / 3</span>
+            </div>
+            <div class="bar-track">
+              <div id="hud-shield-fill" class="bar-fill shield-fill" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="bar-block">
+            <div class="bar-header">
+              <span>HYPER BOOST</span>
+              <span id="hud-boost-text">100%</span>
+            </div>
+            <div class="bar-track">
+              <div id="hud-boost-fill" class="bar-fill boost-fill" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-panel hud-right">
+          <div class="stat-group">
+            <span class="stat-label">SPEED</span>
+            <span id="hud-speed" class="stat-value">120 <small>KM/H</small></span>
+          </div>
+          <div class="hud-actions">
+            <button id="btn-mute" class="icon-btn" title="Toggle Audio (M)">🔊</button>
+            <button id="btn-pause" class="icon-btn" title="Pause (P / Esc)">⏸</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="sector-banner" class="sector-banner hidden">SECTOR 02 // VELOCITY UP</div>
+      <div id="damage-flash" class="damage-flash"></div>
+    </div>
+
+    <!-- Title / Start Overlay -->
+    <div id="screen-start" class="overlay">
+      <div class="card">
+        <div class="badge">3D WEBGL ARCADE</div>
+        <h1 class="title">NEON <span>AETHER</span></h1>
+        <p class="subtitle">
+          Pilot your cyber-glider through an endless synthwave canyon. Thread energy rings, shatter crimson drones, and ignite Hyper-Boost.
+        </p>
+
+        <div class="high-score-pill">
+          <span>HIGH SCORE</span>
+          <strong id="start-highscore">0</strong>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-item"><kbd>W A S D</kbd> / <kbd>ARROWS</kbd><span>Steer &amp; Altitude</span></div>
+          <div class="control-item"><kbd>SPACE</kbd> / <kbd>CLICK</kbd><span>Fire Plasma Bolts</span></div>
+          <div class="control-item"><kbd>SHIFT</kbd> / <kbd>R-CLICK</kbd><span>Hyper-Boost (Ram)</span></div>
+          <div class="control-item"><kbd>P</kbd> / <kbd>ESC</kbd><span>Pause Game</span></div>
+        </div>
+
+        <button id="btn-start" class="primary-btn">LAUNCH GLIDER</button>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="screen-pause" class="overlay hidden">
+      <div class="card compact">
+        <h2 class="title small">SYSTEM <span>PAUSED</span></h2>
+        <div class="btn-stack">
+          <button id="btn-resume" class="primary-btn">RESUME FLIGHT</button>
+          <button id="btn-restart-pause" class="secondary-btn">RESTART RUN</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="screen-gameover" class="overlay hidden">
+      <div class="card">
+        <div class="badge danger">HULL BREACH</div>
+        <h2 class="title small">RUN <span>TERMINATED</span></h2>
+
+        <div class="results-grid">
+          <div class="result-box">
+            <span class="stat-label">FINAL SCORE</span>
+            <strong id="over-score" class="stat-value">0</strong>
+          </div>
+          <div class="result-box">
+            <span class="stat-label">BEST SCORE</span>
+            <strong id="over-best" class="stat-value accent-cyan">0</strong>
+          </div>
+          <div class="result-box">
+            <span class="stat-label">DISTANCE</span>
+            <strong id="over-distance" class="stat-value">0 m</strong>
+          </div>
+          <div class="result-box">
+            <span class="stat-label">TARGETS SHATTERED</span>
+            <strong id="over-kills" class="stat-value accent-magenta">0</strong>
+          </div>
+        </div>
+
+        <p id="over-new-record" class="new-record hidden">★ NEW HIGH SCORE RECORD ★</p>
+        <button id="btn-retry" class="primary-btn">RELAUNCH GLIDER</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
